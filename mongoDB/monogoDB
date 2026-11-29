@@ -213,3 +213,100 @@ db.bigdata.find({"account_no": 69271}).explain("executionStats").executionStats.
 
 Use the below command to delete the index we created earlier.
 db.bigdata.dropIndex({"account_no":1})
+
+disconnect from server
+exit
+
+=========================================
+Lab: MongoDB Aggregation
+After completing this lab, you will be able to:
+
+Describe simple aggregation operators that process and compute data such as $sort, $limit, $group, $sum, $min, $max, and $avg
+
+Combine operators to create multi-stage aggregation pipelines
+
+Build aggregation pipelines that draw insights about the data by returning aggregated values
+
+Load sample data into the training database.
+use training
+db.marks.insert({"name":"Ramesh","subject":"maths","marks":87})
+db.marks.insert({"name":"Ramesh","subject":"english","marks":59})
+db.marks.insert({"name":"Ramesh","subject":"science","marks":77})
+db.marks.insert({"name":"Rav","subject":"maths","marks":62})
+db.marks.insert({"name":"Rav","subject":"english","marks":83})
+db.marks.insert({"name":"Rav","subject":"science","marks":71})
+db.marks.insert({"name":"Alison","subject":"maths","marks":84})
+db.marks.insert({"name":"Alison","subject":"english","marks":82})
+db.marks.insert({"name":"Alison","subject":"science","marks":86})
+db.marks.insert({"name":"Steve","subject":"maths","marks":81})
+db.marks.insert({"name":"Steve","subject":"english","marks":89})
+db.marks.insert({"name":"Steve","subject":"science","marks":77})
+db.marks.insert({"name":"Jan","subject":"english","marks":0,"reason":"absent"})
+
+Using the $limit operator we can limit the number of documents printed in the output.
+This command will print only 2 documents from the marks collection.
+use training
+db.marks.aggregate([{"$limit":2}])
+
+This command sorts the documents based on field marks in ascending order.
+db.marks.aggregate([{"$sort":{"marks":1}}])
+
+This command sort the documents based on field marks in descending order.
+db.marks.aggregate([{"$sort":{"marks":-1}}])
+
+Aggregation usually involves using more than one operator.
+A pipeline consists of one or more operators declared inside an array.
+The operators are comma separated.
+Mongodb executes the first operator in the pipeline and sends its output to the next operator.
+db.marks.aggregate([
+{"$sort":{"marks":-1}},
+{"$limit":2}
+])
+```
+
+# Exercise 5 - Group by
+
+The operator $group by, along with operators like $sum, $avg, $min, $max, allows us to perform grouping operations.
+
+This aggregation pipeline prints the average marks across all subjects.
+
+```
+
+db.marks.aggregate([
+{
+    "$group":{
+        "_id":"$subject",
+        "average":{"$avg":"$marks"}
+        }
+}
+])
+
+The above query is equivalent to the below sql query.
+
+SELECT subject, average(marks)
+FROM marks
+GROUP BY subject
+
+Now let us put together all the operators we have learnt to answer the question. “Who are the top 2 students by average marks?”
+This involves:
+
+finding the average marks per student.
+sorting the output based on average marks in descending order.
+limiting the output to two documents.
+
+db.marks.aggregate([
+{
+    "$group":{
+        "_id":"$name",
+        "average":{"$avg":"$marks"}
+        }
+},
+{
+    "$sort":{"average":-1}
+},
+{
+    "$limit":2
+}
+])
+
+
