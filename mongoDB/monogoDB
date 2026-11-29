@@ -170,3 +170,46 @@ db.languages.remove({"type":"functional"})
 
 Disconnect from the mongodb server.
 exit
+
+=======================================
+Lab: MongoDB Indexing
+
+After completing this lab, you will be able to:
+
+Measure the time it takes to execute a query with the explain function
+
+Describe the process of creating, listing and deleting indexes
+
+Evaluate the effectiveness of an index
+
+
+Select the training database.
+use training
+
+Create a collection named bigdata.
+db.createCollection("bigdata")
+
+insert 200000 documents into the ‘bigdata’ collection.
+for (i=1;i<=200000;i++){print(i);db.bigdata.insert({"account_no":i,"balance":Math.round(Math.random()*1000000)})
+
+Verify that 200000 documents got inserted by running the below command.
+db.bigdata.countDocuments()
+
+Let us run a query and find out how much time it takes to complete.
+Let us query for the details of account number 58982.
+db.bigdata.find({"account_no":58982}).explain("executionStats").executionStats.executionTimeMillis
+
+
+Before you create an index, choose the field you wish to create an index on. It is usually the field that you query most.
+Run the below command to create an index on the field account_no.
+db.bigdata.createIndex({"account_no":1})
+
+Run the below command to get a list of indexes on the ‘bigdata’ collection.
+db.bigdata.getIndexes()
+
+Let us run a query and find out how much time it takes to complete, using an index.
+Let us query for the details of account number 69271.
+db.bigdata.find({"account_no": 69271}).explain("executionStats").executionStats.executionTimeMillis
+
+Use the below command to delete the index we created earlier.
+db.bigdata.dropIndex({"account_no":1})
