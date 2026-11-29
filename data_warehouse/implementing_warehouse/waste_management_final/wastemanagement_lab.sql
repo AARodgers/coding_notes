@@ -266,3 +266,5 @@ GROUP BY
     s.City,
     f.Stationid,
     t.TruckType;
+
+

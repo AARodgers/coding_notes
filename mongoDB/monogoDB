@@ -1,0 +1,34 @@
+After completing this lab you will be able to:
+
+Access the MongoDB server using the command-line interface
+Describe the process of listing and creating collections, which contain documents, and databases, which contain one or more collections
+Perform basic operations on a collection such as inserting, counting and listing documents
+
+Find verson of server:
+db.version()
+
+List databases:
+show dbs
+
+Create a db called training:
+use training
+
+Create a collection name mycollection inside the training database
+db.createCollection("mycollection")
+
+Print the list of collections in your current database
+show collections
+
+Inserts the json document {“color”:”white”,”example”:”milk”} into the collection
+
+Insert one more document:
+db.mycollection.insert({"color":"blue","example":"sky"})
+
+Count the number of documents in the collection:
+db.mycollection.countDocuments()
+
+Lists all the documents in the collection mycollection:
+db.mycollection.find()
+
+Disconnect from mongodb server:
+exit
