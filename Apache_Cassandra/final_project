@@ -20,4 +20,10 @@ db.movies.aggregate([
   }
 ])
 
+Task 5:
+Input: 
+mongoexport -u root -p jOSaE9OWA3cqmAqlszhdtfk4 --authenticationDatabase admin --db entertainment --collection movies --out partial_data.csv --type=csv --fields _id,title,year,rating,Director --host mongo
 
+Output:
+2026-11-30T12:20:38.036-0500    connected to: mongodb://mongo/
+2026-11-30T12:20:38.045-0500    exported 100 records
