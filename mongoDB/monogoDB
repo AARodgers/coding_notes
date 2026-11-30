@@ -96,7 +96,7 @@ db.collection.updateMany({what documents to find},{$set:{what fields to set}})
 
 " "
 
-Wrap Toggled!
+" "
 Here we are adding a field description with value programming language to all the documents.
 
 " "
@@ -104,7 +104,7 @@ db.languages.updateMany({},{$set:{"description":"programming language"}})
 
 " "
 
-Wrap Toggled!
+" "
 Set the creater for python language.
 
 " "
@@ -112,7 +112,7 @@ db.languages.updateMany({"name":"python"},{$set:{"creator":"Guido van Rossum"}})
 
 " "
 
-Wrap Toggled!
+" "
 Set a field named compiled with a value true for all the object oriented languages.
 
 " "
@@ -120,7 +120,7 @@ db.languages.updateMany({"type":"object oriented"},{$set:{"compiled":true}})
 
 " "
 
-Wrap Toggled!
+" "
 
 Delete documents based on a criteria.
 
@@ -131,7 +131,7 @@ db.languages.remove({"name":"scala"})
 
 " "
 
-Wrap Toggled!
+" "
 Delete the object oriented languages.
 
 " "
@@ -139,7 +139,7 @@ db.languages.remove({"type":"object oriented"})
 
 " "
 
-Wrap Toggled!
+" "
 Delete all the documents in a collection.
 
 " "
@@ -491,16 +491,11 @@ connection.close()
 MongoDB Cheat Sheet
 Basic commands
 Connect to MongoDB: Different ways to connect using Mongoshell
-1
-2
-3
+
 mongosh "URI"
 mongosh --host mongodb0.example.com --port 28015
 mongosh "mongodb://mongodb0.example.com:28015" --username alice --authenticationDatabase admin
 
-Copied!
-
-Wrap Toggled!
 Show databases
 show dbs
 Switch database
@@ -521,16 +516,11 @@ db.<collection_name>.find({ field: value })
 Equality query
 db.<collection_name>.find({ field: "value" })
 Range query
-1
-2
-3
+
 db.<collection_name>.find({ field: { $lt: value } })
 db.<collection_name>.find({ field: { $gt: value } })
 db.<collection_name>.find({ field: { $lt: value, $gt: value } })
 
-Copied!
-
-Wrap Toggled!
 AND query
 db.<collection_name>.find({ field1: value1, field2: value2 })
 OR query
@@ -546,18 +536,18 @@ Update documents
 db.<collection_name>.updateOne({ field: value }, { $set: { new_field: new_value } })
 db.<collection_name>.updateMany({ field: value }, { $set: { new_field: new_value } })
 
-Copied!
+" "
 
-Wrap Toggled!
+" "
 Delete documents
 1
 2
 db.<collection_name>.deleteOne({ field: value })
 db.<collection_name>.deleteMany({ field: value })
 
-Copied!
+" "
 
-Wrap Toggled!
+" "
 Aggregation
 Aggregation pipeline
 1
@@ -569,9 +559,6 @@ db.<collection_name>.aggregate([
 { $group: { _id: "$field", total: { $sum: 1 } } }
 ])
 
-Copied!
-
-Wrap Toggled!
 Indexing
 Create a single field index
 db.<collection_name>.createIndex({ field: 1 })
@@ -584,4 +571,3 @@ Export data to JSON
 mongoexport --db <database_name> --collection <collection_name> --out <output_file.json>
 Import data from JSON
 mongoimport --db <database_name> --collection <collection_name> --file <input_file.json>
-
