@@ -252,4 +252,412 @@ WHERE movie_id = 5;
 Verify using the below command.
 select * from movies;
 
+==================================================================
+
+Practice Lab
+
+In this lab, you will:
+
+Export data from a MongoDB database.
+
+Import data into a MongoDB database.
+
+Export data from a Cassandra database.
+
+Import data into a Cassandra database.
+
+Create indexes on a Cassandra database.
+
+In this assignment you will:
+
+install the couchimport and couchexport tools.
+install the mongoimport and mongoexport tools.
+export data from a Cloudant database.
+import data into a Cloudant database.
+export data from a MongoDB database.
+import data into a MongoDB database.
+export data from a Cassandra database.
+import data into a Cassandra database.
+create indexes on a Cassandra database.
+
+
+You need the ‘couchimport’ and ‘couchexport’ tools to move data in and out of the Cloudant database.
+
+To install these tools run the below commands on the terminal.
+sudo npm install -g couchimport@1.4.0
+
+Verify that the tool got installed, by running the below command on the terminal.
+couchimport --version
+
+You need the ‘mongoimport’ and ‘mongoexport’ tools to move data in and out of the mongodb database.
+To install these tools run the below commands on the terminal.
+wget https://fastdl.mongodb.org/tools/db/mongodb-database-tools-ubuntu1804-x86_64-100.3.1.tgz
+tar -xf mongodb-database-tools-ubuntu1804-x86_64-100.3.1.tgz
+export PATH=$PATH:/home/project/mongodb-database-tools-ubuntu1804-x86_64-100.3.1/bin
+echo "done"
+
+Verify that the tools got installed, by running the below command on the terminal.
+mongoimport --version
+
+
+Before going ahead set the environment varible CLOUDANTURL to your actual cloudant url from your service credentials.
+export CLOUDANTURL="YOUR_URL_HERE"
+Where the YOUR_URL_HERE is the url found under your instance’s Service credentials.
+
+
+
+1
+Hands-on Lab: Setup and Practice Assignment
+
+2
+About This SN Labs Cloud IDE
+
+3
+Useful tips about the lab IDE
+
+4
+Exercise 1 - Getting the environment ready
+
+5
+Exercise 2 - Cloudant import/export data
+
+6
+Exercise 3 - MongoDB import/export data
+
+7
+Exercise 4 - Cassandra import/export data
+
+8
+Exercise 5 - Creating an index on Cassandra
+
+9
+Exercise 6 - Disconnect from the Cassandra server
+Exercise 2 - Cloudant import/export data
+Before going ahead set the environment varible CLOUDANTURL to your actual cloudant url from your service credentials.
+
+Click here for Hint
+Click here for Solution
+1
+export CLOUDANTURL="YOUR_URL_HERE"
+
+
+
+
+Where the YOUR_URL_HERE is the url found under your instance’s Service credentials.
+
+Export data from the ‘diamonds’ database into csv format. (You have created this database in the Cloudant practice labs. If you do not have this database, use any database you have on your Cloudant instance.)
+
+1
+couchexport --url $CLOUDANTURL --db diamonds --delimiter ","
+
+
+
+
+You should see all the documents in the ‘diamonds’ database printed in csv format.
+
+Export data from the ‘diamonds’ database into json format (one document per line).
+
+
+couchexport --url $CLOUDANTURL --db diamonds --type jsonl
+
+
+
+
+You should see all the documents in the ‘diamonds’ database printed in json format.
+
+Export data from the ‘diamonds’ database into json format and save to a file named ‘diamonds.json’.
+
+
+couchexport --url $CLOUDANTURL --db diamonds --type jsonl > diamonds.json
+
+
+
+
+Export data from the ‘diamonds’ database into csv format and save to a file named ‘diamonds.csv’.
+
+
+couchexport --url $CLOUDANTURL --db diamonds --delimiter "," > diamonds.csv
+
+
+
+
+
+
+
+
+Hands-on Lab: Setup and Practice Assignment
+
+2
+About This SN Labs Cloud IDE
+
+3
+Useful tips about the lab IDE
+
+4
+Exercise 1 - Getting the environment ready
+
+5
+Exercise 2 - Cloudant import/export data
+
+6
+Exercise 3 - MongoDB import/export data
+
+7
+Exercise 4 - Cassandra import/export data
+
+8
+Exercise 5 - Creating an index on Cassandra
+
+9
+Exercise 6 - Disconnect from the Cassandra server
+Exercise 3 - MongoDB import/export data
+Open the MongoDB database page by clicking the button below:
+
+ Open MongoDB Page in IDE
+
+On that page, click the Create button to create a MongoDB database.
+
+Note down the user name and password from the Connection Information tab.
+
+Import data in ‘diamonds.json’ into a collection named ‘diamonds’ and a database named ‘training’, replacing the password (the characters following -p: MzA2NDAtcnNhbm5h) with your own password.
+
+
+mongoimport -u root -p MzA2NDAtcnNhbm5h --authenticationDatabase admin --db training --collection diamonds --file diamonds.json --host mongo
+
+
+
+
+Login to mongodb and check if the ‘training’ database and the ‘diamonds’ collection are created and the collection has the imported documents.
+
+Export data into json format.
+
+Export data from the ‘training’ database, ‘diamonds’ collection into a file named ‘mongodb_exported_data.json’
+
+
+mongoexport -u root -p MzA2NDAtcnNhbm5h --authenticationDatabase admin --db training --collection diamonds --out mongodb_exported_data.json --host mongo
+
+
+
+
+Export data into csv format.
+
+Export the fields _id,clarity,cut,price from the ‘training’ database, ‘diamonds’ collection into a file named ‘mongodb_exported_data.csv’
+
+
+mongoexport -u root -p MzA2NDAtcnNhbm5h --authenticationDatabase admin --db training --collection diamonds --out mongodb_exported_data.csv --type=csv --fields _id,clarity,cut,price --host mongo
+
+
+
+
+
+
+
+
+Hands-on Lab: Setup and Practice Assignment
+
+2
+About This SN Labs Cloud IDE
+
+3
+Useful tips about the lab IDE
+
+4
+Exercise 1 - Getting the environment ready
+
+5
+Exercise 2 - Cloudant import/export data
+
+6
+Exercise 3 - MongoDB import/export data
+
+7
+Exercise 4 - Cassandra import/export data
+
+8
+Exercise 5 - Creating an index on Cassandra
+
+9
+Exercise 6 - Disconnect from the Cassandra server
+Exercise 4 - Cassandra import/export data
+Open the Cassandra database page by clicking the button below:
+
+ Open Cassandra Page in IDE
+
+On that page, click the Create button to create a Cassandra database.
+
+After creation has finished, click the Cassandra CLI button (below the Create button from the previous step) to connect to the database using the cqlsh CLI.
+
+Import csv into cassandra.
+
+Import ‘diamonds.csv’ into the ‘training’ keyspace and the ‘diamonds’ table/column family.
+
+Step - 1: Create a keyspace named ‘training’.
+
+Click here for Hint
+Click here for Solution
+Step - 2: In the ‘training’ keyspace create a table named ‘diamonds’ with the below schema
+
+id - primary key (use ‘id’ as the primary key(type-varchar); Cassandra does not allow you to create a column starting with underscore(_))
+clarity - text
+cut - text
+price - integer.
+Click here for Hint
+Click here for Solution
+Step 3: Run the below commands on cqlsh.
+
+1
+2
+use training;
+COPY training.diamonds(id,clarity,cut,price) FROM 'mongodb_exported_data.csv' WITH DELIMITER=',' AND HEADER=TRUE;
+
+
+
+
+Export the ‘diamonds’ table into a csv file.
+
+1
+COPY diamonds TO 'cassandra-diamonds.csv';
+
+
+
+
+
+
+
+1
+Hands-on Lab: Setup and Practice Assignment
+
+2
+About This SN Labs Cloud IDE
+
+3
+Useful tips about the lab IDE
+
+4
+Exercise 1 - Getting the environment ready
+
+5
+Exercise 2 - Cloudant import/export data
+
+6
+Exercise 3 - MongoDB import/export data
+
+7
+Exercise 4 - Cassandra import/export data
+
+8
+Exercise 5 - Creating an index on Cassandra
+
+9
+Exercise 6 - Disconnect from the Cassandra server
+Exercise 5 - Creating an index on Cassandra
+The command below creates an index named ‘price_index’ for the ‘price’ column which is in the ‘diamonds’ table.
+
+1
+create index price_index on diamonds(price);
+
+=======================================================================
+
+Final Project:
+
+In MongoDB CLI (the mongo shell), switch the context to the training database.
+
+1
+use training
+
+Copied!
+
+Wrap Toggled!
+Create a collection called bigdata
+
+1
+db.createCollection("bigdata")
+
+Copied!
+
+Wrap Toggled!
+
+
+
+1
+Final Assignment: Data Engineering for a Consulting Firm
+
+2
+About Skills Network Cloud IDE
+
+3
+Set-up: Start MongoDB
+
+4
+Set-up: Start Cassandra
+
+5
+Exercise 1: Working with a MongoDB database
+
+6
+Exercise 2 - Working with a Cassandra database
+Exercise 1: Working with a MongoDB database
+Download sample data file
+Use the following command to download the data file in your Cloud IDE project directory.
+
+1
+curl -O https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMSkillsNetwork-DB0151EN-edX/labs/FinalProject/movies.json
+
+Copied!
+
+Wrap Toggled!
+
+Executed!
+A sample movie document
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+{
+  _id: '9',
+  title: 'The Lost City of Z',
+  genre: 'Action,Adventure,Biography',
+  Description: 'A true-life drama, centering on British explorer Col. Percival Fawcett, who disappeared while searching for a mysterious city in the Amazon in the 1920s.',
+  Director: 'James Gray',
+  Actors: 'Charlie Hunnam, Robert Pattinson, Sienna Miller, Tom Holland',
+  year: 2016,
+  'Runtime (Minutes)': 141,
+  rating: 'unrated',
+  Votes: 7188,
+  'Revenue (Millions)': 8.01,
+  Metascore: 78
+}
+
+Copied!
+
+Wrap Toggled!
+Task 1: Import movies.json into mongodb server into a database named entertainment and a collection named movies.
+Now import the data from the movies.json file into MongoDB and verify that it is stored in the entertainment database under the movies collection.
+
+Take a screenshot of the command you used and its output.
+
+Task 2: Write a mongodb query to find the year in which most number of movies were released
+Write and execute an aggregation query to count movies by release year, sort the results in descending order, and return the year with the highest count.
+
+Click here for Hint
+Task 3: Write a mongodb query to find the count of movies released after the year 1999
+Write and execute the query and verify that the output shows 99 movies released after 1999.
+
+Task 4: Write a query to find out the average votes for movies released in 2007
+Write and execute the query and verify that the output shows an average vote count of 192.5 for movies released in 2007.
+
+Click here for Hint
+Task 5: Export the fields _id, title, year, rating and Director from the movies collection into a file named partial_data.csv
+Take a screenshot of the command you used and its output.
+
 
