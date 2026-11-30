@@ -20,3 +20,166 @@ cls
 
 Disconnect from server:
 exit
+
+
+=================================================
+Lab: Keyspace Operations
+
+After completing this lab you will be able to:
+
+Create, update and remove a keyspace in Cassandra
+
+Identify the keyspace for the current session with the USE command
+
+Describe a keyspace by listing all the tables in it
+
+Exercise 2 - Create a keyspace
+The below command creates a keyspace called training, using SimpleStrategy and a replication_factor of 3.
+
+SimpleStrategy is used when all the nodes in your cassandra cluster exist in a single data center.
+
+On cqlsh run the below command.
+
+
+
+CREATE KEYSPACE training
+WITH replication = {'class':'SimpleStrategy', 'replication_factor' : 3};
+
+
+
+
+List all keyspaces.
+
+
+describe keyspaces
+
+Describe a keyspace.
+
+
+describe training
+
+
+
+
+
+Let's change that to use NetworkTopologyStrategy.
+
+NetworkTopologyStrategy is used when all the nodes in your cassandra cluster are spread across multiple data centers.
+
+Alter a keyspace.
+
+
+
+ALTER KEYSPACE training
+WITH replication = {'class': 'NetworkTopologyStrategy'};
+
+
+
+
+Verify the changes using the describe command.
+
+
+describe training
+
+
+
+
+
+To use a keyspace run the below command.
+
+
+use training;
+
+
+
+
+List all tables in this keyspace.
+
+
+describe tables
+
+
+
+
+You will get an empty list because we do not have any tables yet.
+
+To drop a keyspace, run the below command.
+
+
+drop keyspace training;
+
+
+
+
+Verify the changes using the describe command.
+
+
+
+use system;
+describe keyspaces
+
+
+
+
+
+----------------------------------
+
+After completing this lab you will be able to:
+
+Create a table in a keyspace by defining a column name and data type
+Extract the details of a table with the DESCRIBE command
+Alter a table by adding columns
+Drop a table by removing it from the keyspace
+
+Create a keyspace named training using SimpleStrategy and replication factor of 3.
+CREATE KEYSPACE training
+WITH replication = {'class':'SimpleStrategy', 'replication_factor' : 3};
+
+The below command creates a table named movies, in the training keyspace.
+The movies table has three columns:
+
+‘movie_id’ is an integer and is the primary key.
+‘movie_name’ is a text column.
+‘year_of_release’ is an integer.
+On the cassandra client run the below command.
+
+use training;
+CREATE TABLE movies(
+movie_id int PRIMARY KEY,
+movie_name text,
+year_of_release int
+);
+
+Verify that the table got created by listing all tables.
+describe tables;
+
+Describe the table.
+describe movies
+
+Let us modify it by adding a column named ‘genre’ which is of type ‘text’.
+
+Alter the table.
+
+
+
+ALTER TABLE movies
+ADD genre text;
+
+
+
+
+Verify the changes using the below command
+describe movies;
+
+To drop the movies table run the below command.
+
+
+drop table movies;
+
+
+
+
+Verify using the below command. You should get an error.
+
+
+describe movies;
