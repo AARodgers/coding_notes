@@ -21,9 +21,81 @@ db.movies.aggregate([
 ])
 
 Task 5:
-Input: 
+Input:
 mongoexport -u root -p jOSaE9OWA3cqmAqlszhdtfk4 --authenticationDatabase admin --db entertainment --collection movies --out partial_data.csv --type=csv --fields _id,title,year,rating,Director --host mongo
 
 Output:
 2026-11-30T12:20:38.036-0500    connected to: mongodb://mongo/
 2026-11-30T12:20:38.045-0500    exported 100 records
+
+Task 6:
+CREATE KEYSPACE entertainment
+WITH replication = {
+  'class': 'SimpleStrategy',
+  'replication_factor': 1
+};
+
+DESCRIBE KEYSPACE entertainment;
+
+
+Task 7:
+CREATE TABLE entertainment.movies (
+    "_id" text PRIMARY KEY,
+    title text,
+    year text,
+    rating text,
+    director text
+);
+
+import data in partial_data.csv into the movies table using cqlsh COPY command:
+COPY entertainment.movies ("_id", title, year, rating, director) FROM 'partial_data.csv' WITH HEADER = TRUE;
+
+Task 8:
+SELECT COUNT(*) FROM entertainment.movies;
+
+Output:
+ count
+-------
+   100
+
+(1 rows)
+
+Warnings :
+Aggregation query used without partition key
+
+Task 9:
+CREATE INDEX IF NOT EXISTS movies_rating_idx
+ON entertainment.movies (rating);
+
+DESCRIBE TABLE entertainment.movies;
+
+Output:
+root@cqlsh> DESCRIBE TABLE entertainment.movies;
+
+CREATE TABLE entertainment.movies (
+    "_id" text PRIMARY KEY,
+    director text,
+    rating text,
+    title text,
+    year text
+) WITH additional_write_policy = '99p'
+    AND allow_auto_snapshot = true
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND cdc = false
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy', 'max_threshold': '32', 'min_threshold': '4'}
+    AND compression = {'chunk_length_in_kb': '16', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND memtable = 'default'
+    AND crc_check_chance = 1.0
+    AND default_time_to_live = 0
+    AND extensions = {}
+    AND gc_grace_seconds = 864000
+    AND incremental_backups = true
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair = 'BLOCKING'
+    AND speculative_retry = '99p';
+
+CREATE INDEX movies_rating_idx ON entertainment.movies (rating);
