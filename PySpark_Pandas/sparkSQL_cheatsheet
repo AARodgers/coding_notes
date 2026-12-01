@@ -276,3 +276,7 @@ Renaming an existing column
 
 1
 renamed_df = df.withColumnRenamed("age", "years_old")
+
+
+1. a data struct with edge and nodes
+2 not seqDS

@@ -347,3 +347,10 @@ In this example, we created two DataFrames (df1 and df2) with sample input data.
 
 The code performs a join between df1 and df2 on the "name" column. Spark's adaptive query execution dynamically adjusts the query plan based on runtime statistics, which can result in improved performance.
 
+1. data struc edge and nods
+2. toDS()
+3.utilize CPU
+4. analyze, read, transform, load and write
+5. parquet files
+6. createGlobalTempView
+7.1,5,2,4,3 or Spark create, Spark utilize, The DAG, tHE POINTER, if there

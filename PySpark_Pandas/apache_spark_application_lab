@@ -1,0 +1,270 @@
+In this lab, you will:
+
+Install a Spark Master and Worker using Docker Compose
+Create a Python script containing a Spark job
+Submit the job to the cluster directly from python (Note: you'll learn how to submit a job from the command line in the Kubernetes lab)
+Prerequisites
+1
+**Note**: If you are running this lab within the Skills Network Lab environment, all prerequisites are already installed for you
+
+
+
+
+The only prerequisites for this lab are:
+
+The wget command line tool
+A Python development environment
+
+Enter the following commands in the terminal to download the Spark environment:
+1
+wget https://archive.apache.org/dist/spark/spark-3.3.3/spark-3.3.3-bin-hadoop3.tgz && tar xf spark-3.3.3-bin-hadoop3.tgz && rm -rf spark-3.3.3-bin-hadoop3.tgz
+
+
+
+
+
+Executed!
+This process may take some time. It downloads Spark as a zipped archive and then unzips it into the current directory.
+
+Run the following commands to set up JAVA_HOME (preinstalled in the environment) and SPARK_HOME (which you just downloaded):
+1
+2
+export JAVA_HOME=/usr/lib/jvm/java-1.11.0-openjdk-amd64
+export SPARK_HOME=/home/project/spark-3.3.3-bin-hadoop3
+
+
+
+
+
+Executed!
+Run the following command to create a config file for the master:
+1
+touch /home/project/spark-3.3.3-bin-hadoop3/conf/spark-defaults.conf
+
+
+
+
+
+Executed!
+Click the button below to begin the Spark Master configuration process.
+ Open spark-defaults.conf in IDE
+
+Paste the following content into the spark-defaults.conf file. This will configure the number of cores and the amount of memory that the Master will allocate to the workers.
+1
+2
+spark.executor.memory 4g
+spark.executor.cores 2
+
+
+
+
+Navigate to the SPARK_HOME directory:
+1
+cd $SPARK_HOME
+
+
+
+
+
+Executed!
+Run the Spark master by executing the following command:
+1
+./sbin/start-master.sh
+
+
+
+
+
+Executed!
+Once it starts up successfully, click the button below to verify that the Master is running as expected.
+ Spark Master
+
+If the application has started up successfully, you will see a page as given below.
+
+
+Copy the URL of the Master as shown in the image and note it down in a text editor, such as Notepad, on your computer.
+
+Start the worker
+Click Terminal from the menu, and click New Terminal to open a new terminal window.
+
+Once the terminal opens up at the bottom of the window, run the following commands to set up JAVA_HOME and SPARK_HOME:
+1
+2
+export JAVA_HOME=/usr/lib/jvm/java-1.11.0-openjdk-amd64
+export SPARK_HOME=/home/project/spark-3.3.3-bin-hadoop3
+
+
+
+
+
+Executed!
+Navigate to the SPARK_HOME directory:
+1
+cd $SPARK_HOME
+
+
+
+
+
+Executed!
+Run the Spark worker by executing the following command. Remember to replace the placeholder yourname in the command below with your name as given in the Spark master URL that you noted down in the previous step.
+1
+./sbin/start-worker.sh spark://theiadocker-yourname:7077 --cores 1 --memory 1g
+
+
+
+
+
+Executed!
+Once it starts up successfully, click the button below to verify that the Worker is running as expected.
+ Spark Master
+
+You should see that the Worker is now registered with the Master.
+
+Create code and submit
+Click Terminal from the menu, and click New Terminal to open a new terminal window.
+
+Once the terminal opens up at the bottom of the window, run the following command to create the Python file:
+1
+touch submit.py
+
+
+
+
+
+Executed!
+A new Python file called submit.py is created.
+
+Open the file in the file editor by clicking the button below or following the visual guidance in the image.
+ Open submit.py in IDE
+
+
+Paste the following code to the file and save it. Remember to replace the placeholder yourname in the code below with your name as in the Spark master URL.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+import findspark
+findspark.init()
+from pyspark import SparkContext, SparkConf
+from pyspark.sql import SparkSession
+from pyspark.sql.types import StructField, StructType, IntegerType, StringType
+spark = SparkSession.builder \
+    .master('spark://theiadocker-yourname:7077') \
+    .config('spark.executor.cores', '1') \
+    .config('spark.executor.memory', '512m') \
+    .getOrCreate()
+df = spark.createDataFrame(
+    [
+        (1, "foo"),
+        (2, "bar"),
+    ],
+    StructType(
+        [
+            StructField("id", IntegerType(), False),
+            StructField("txt", StringType(), False),
+        ]
+    ),
+)
+print(df.dtypes)
+print("\nDataFrame:")
+df.show()
+
+
+
+
+Run the following commands to set up JAVA_HOME and SPARK_HOME:
+1
+2
+export JAVA_HOME=/usr/lib/jvm/java-1.11.0-openjdk-amd64
+export SPARK_HOME=/home/project/spark-3.3.3-bin-hadoop3
+
+
+
+
+
+Executed!
+Install the required packages to set up the Spark environment.
+1
+pip3 install findspark
+
+
+
+
+
+Executed!
+Type in the following command in the terminal to execute the Python script:
+1
+python3 submit.py
+
+
+
+
+
+Executed!
+You will see output as below:
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+25/01/27 23:50:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[('id', 'int'), ('txt', 'string')]
++---+---+
+| id|txt|
++---+---+
+|  1|foo|
+|  2|bar|
++---+---+
+
+
+
+
+
+Experiment yourself
+Please take a look at the UI of the Apache Spark Master and Worker.
+
+Click the button below to launch the Spark Master. Alternatively, click the Skills Network button on the left. This will open the “Skills Network Toolbox.” Then, click Other followed by Launch Application. From there, you can enter the port number as 8080 and launch the application.
+ Spark Master
+
+ This will take you to the Spark Master's admin UI (if your popup blocker doesn't interfere).
+
+Please note that you can see all registered workers (one in this case) and all running or completed jobs (also one in this case).
+Note: Due to the limitations of the lab environment, you cannot click on links within the UI. In a typical production environment, these links would be functional.
+
+Click the button below to open the Spark Worker on 8081. Alternatively, click the Skills Network button on the left, it will open the “Skills Network Toolbox.” Then, click Other followed by Launch Application. From there, you should be able to enter the port number as 8081 and launch the application.
+ Spark Worker
+
+You should be able to find your currently running job listed here.
