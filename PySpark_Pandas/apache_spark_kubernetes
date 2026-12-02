@@ -1,0 +1,185 @@
+Learning Objectives
+In this lab, you will:
+
+Create a Kubernetes Pod - a set of containers running inside Kubernetes - here, containing Apache Spark which we use to submit jobs against Kubernetes
+Submit Apache Spark jobs to Kubernetes
+Overview
+Welcome to the lab on how to submit Apache Spark applications to a Kubernetes cluster. This exercise is straightforward thanks to the new native Kubernetes scheduler that has been added to Spark recently.
+
+Kubernetes is a container orchestrator which allows to schedule millions of “docker” containers on huge compute clusters containing thousands of compute nodes. Originally invented and open-sourced by Google, Kubernetes became the de-facto standard for cloud-native application development and deployment inside and outside IBM. With RedHat OpenShift, IBM is the leader in hybrid cloud Kubernetes and within the top three companies contributing to Kubernetes’ open source code base.
+
+Prerequisites
+Note: If you are running this lab within the Skillsnetwort Lab environment, all prerequisites are already installed for you
+
+The only pre-requisites to this lab are:
+
+A working docker installation
+A working kubernetes installation
+The git command line tool
+
+Please enter the following command in the terminal to get the latest code.
+1
+git clone https://github.com/ibm-developer-skills-network/fgskh-new_horizons.git
+
+
+
+
+
+Executed!
+Change the directory to the downloaded code.
+1
+cd fgskh-new_horizons
+
+
+
+
+
+Executed!
+Add an alias to kubectl. This will help you just type k instead of kubectl.
+1
+alias k='kubectl'
+
+
+
+
+
+Executed!
+Save the current namespace in an environment variable that will be used later
+1
+my_namespace=$(kubectl config view --minify -o jsonpath='{..namespace}')
+
+Deploy the Apache Spark Kubernetes Pod
+Install the Apache Spark POD
+1
+k apply -f spark/pod_spark.yaml
+
+
+
+
+Now it is time to check the status of the Pod by running the following command.
+1
+k get po
+
+
+
+
+If you see the following output it means that the Pod is not yet available and you need to wait a bit.
+
+1
+2
+NAME   READY   STATUS              RESTARTS   AGE
+spark  0/2     ContainerCreating   0          29s
+
+
+
+
+Wait for a few second and issue the command again after some time.
+1
+k get po
+
+
+
+
+Please repeat the step 2 until you have a STATUS that reflects that it is Running.
+
+You should see an output as given below. The AGE attribute might be different, depending on how long it took you to get it running.
+1
+2
+NAME  READY   STATUS    RESTARTS   AGE
+spark 2/2     Running   0          10m
+
+
+
+
+In case you see the following status you need to delete the pod and start over again later as this usually happens when the image registry is unreliable or offline.
+
+1
+2
+NAME   READY   STATUS              RESTARTS   AGE
+spark  0/2     ImagePullBackOff    0          29s
+
+
+
+
+Just in this case please delete the pod:
+1
+k delete po spark
+
+
+
+
+Then start over:
+
+1
+k apply -f spark/pod_spark.yaml
+
+
+
+
+Again, regularly check status:
+
+1
+k get po
+
+
+
+
+Note that this Pod is called spark and contains two
+containers (2/2) of which are both in status Running. Please also note that Kubernetes automatically RESTARTS failed pods - this hasn’t happened here so far. Most probably because the AGE of this pod is only 10 minutes.
+
+
+Submit Apache Spark jobs to Kubernetes
+Now it is time to run a command inside the spark container of this Pod.
+The command exec is told to provide access to the container called spark (-c). With – we execute a command, in this example we just echo a message.
+
+1
+k exec spark -c spark  -- echo "Hello from inside the container"
+
+
+
+
+You just ran a command in spark container residing in spark pod inside Kubernetes. We will use this container to submit Spark applications to the Kubernetes cluster. This container is based on an image with the Apache Spark distribution and the kubectl command pre-installed.
+
+If you are interested you can have a look at the Dockerfile to understand what’s really inside.
+
+You can also check out the pod.yaml. You’ll notice that it contains two containers. One is Apache Spark, another one is providing a Kubernetes Proxy - a so called side car container - allowing to interact with the Kubernetes cluster from inside a Pod.
+
+Inside the container you can use the spark-submit command which makes use of the new native Kubernetes scheduler that has been added to Spark recently.
+
+The following command submits the SparkPi sample application to the cluster. SparkPi computes Pi and the more iterations you run, the more precise it gets:
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+k exec spark -c spark -- ./bin/spark-submit \
+--master k8s://http://127.0.0.1:8001 \
+--deploy-mode cluster \
+--name spark-pi \
+--class org.apache.spark.examples.SparkPi \
+--conf spark.executor.instances=1 \
+--conf spark.kubernetes.container.image=romeokienzler/spark-py:3.1.2 \
+--conf spark.kubernetes.executor.request.cores=0.2 \
+--conf spark.kubernetes.executor.limit.cores=0.3 \
+--conf spark.kubernetes.driver.request.cores=0.2 \
+--conf spark.kubernetes.driver.limit.cores=0.3 \
+--conf spark.driver.memory=512m \
+--conf spark.kubernetes.namespace=${my_namespace} \
+local:///opt/spark/examples/jars/spark-examples_2.12-3.1.2.jar \
+10
+
+
+
+
+You should see output like below, please ignore the WARNINGS. Unless you don’t see ERRORS all is fine:
