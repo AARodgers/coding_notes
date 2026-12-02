@@ -268,3 +268,6 @@ Click the button below to open the Spark Worker on 8081. Alternatively, click th
  Spark Worker
 
 You should be able to find your currently running job listed here.
+
+
+spark://theiadocker-amandarodger:7077
