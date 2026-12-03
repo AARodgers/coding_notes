@@ -188,3 +188,11 @@ Creating a virtual environment named "myenv":
 
 1
 virtualenv myenv
+
+1. cluster node
+2. spark standalone
+3. ./bin
+4. enterprise grade, easy to config, pre-existing default
+5. specify num of cores
+6. config type: properties, ...control app behavior
+7. launch driver outside of cluster
