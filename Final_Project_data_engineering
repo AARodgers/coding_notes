@@ -375,6 +375,8 @@ ALTER TABLE IF EXISTS public."softcartFactSales"
 
 END;
 
+
+=================================================
 Loading Data
 In this exercise you will load the data into the tables. You will load the data provided by the company in csv format.
 
@@ -439,3 +441,95 @@ Create an MQT named total_sales_per_country that has the columns country and tot
 Save the SQL statement you executed and its output in a text document, or take a screenshot of both for future reference
 
 End of the assignment.
+
+
+Mod3_task1:
+
+SELECT *
+FROM public."DimDate"
+LIMIT 5;
+
+Mod3_task5:
+Create a grouping sets query using the columns country, category, totalsales.
+Use GROUPING SETS in PostgreSQL (pgAdmin Query Tool) to aggregate totalsales across country-and-category pairs, individual countries, individual categories, and the overall total in a single query:
+
+SELECT
+    c."country",
+    cat."category",
+    SUM(f."amount") AS totalsales
+FROM
+    public."FactSales" f
+INNER JOIN
+    public."DimCountry" c ON f."countryid" = c."countryid"
+INNER JOIN
+    public."DimCategory" cat ON f."categoryid" = cat."categoryid"
+GROUP BY GROUPING SETS (
+    (c."country", cat."category"),
+    c."country",
+    cat."category",
+    ()
+)
+ORDER BY
+    c."country",
+    cat."category";
+
+How This Query Works
+(country, category): Calculates sales for each country-and-category combination.
+
+(country): Rolls up sales by country across all categories (category appears as NULL on these subtotal rows).
+
+(category): Rolls up sales by category across all countries (country appears as NULL on these subtotal rows).
+
+(): Computes the grand total across the entire dataset (country and category both appear as NULL).
+
+
+Mod3_task6:
+Create a rollup query using the columns year, country, and totalsales.
+
+SELECT
+    d."Year",
+    c."country",
+    SUM(f."amount") AS totalsales
+FROM
+    public."FactSales" f
+INNER JOIN
+    public."DimDate" d ON f."dateid" = d."dateid"
+INNER JOIN
+    public."DimCountry" c ON f."countryid" = c."countryid"
+GROUP BY ROLLUP (d."Year", c."country")
+ORDER BY
+    d."Year",
+    c."country";
+
+
+Mod3_task7:
+Create a cube query using the columns year, country, and average sales.
+
+SELECT
+    d."Year",
+    c."country",
+    AVG(f."amount") AS averagesales
+FROM
+    public."FactSales" f
+INNER JOIN
+    public."DimDate" d ON f."dateid" = d."dateid"
+INNER JOIN
+    public."DimCountry" c ON f."countryid" = c."countryid"
+GROUP BY CUBE (d."Year", c."country")
+ORDER BY
+    d."Year",
+    c."country";
+
+Mod3_task8:
+Create an MQT named total_sales_per_country that has the columns country and total_sales.
+
+CREATE MATERIALIZED VIEW total_sales_per_country AS
+SELECT
+    c."country",
+    SUM(f."amount") AS total_sales
+FROM
+    public."FactSales" f
+INNER JOIN
+    public."DimCountry" c ON f."countryid" = c."countryid"
+GROUP BY
+    c."country";
