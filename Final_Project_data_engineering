@@ -533,3 +533,19 @@ INNER JOIN
     public."DimCountry" c ON f."countryid" = c."countryid"
 GROUP BY
     c."country";
+
+==========================
+
+Module 4: Dashboard Creation and Visualization
+
+Quiz:
+1. 2 ( Which month sales are lowest? )
+2. IS MUSIC, NOT EBOOK or Electronics OR Fashion, try  (Which category has the lowest sales?)
+3. IS 1, NOT 4, IS 1 (Which month sales are highest?)
+4. IS electronics, NOT FASHION, IS  electronics (which category has the highest sales?)
+5. IS Q4, NOT Q1 OR Q2, try  ( Which quarter sales are lowest?)
+
+=====================
+
+Mod5: ETL and Data Pipeline
+
