@@ -549,3 +549,237 @@ Quiz:
 
 Mod5: ETL and Data Pipeline
 
+Part 1: ETL using Python
+TThe data warehouse gets information from several sources including the transactional (OLTP) database. Transactional data from the OLTP database (in this case MySQL) needs to be propagated to the warehouse on a frequent basis. This data movement can be updated using ETL processes.
+
+In this first part of the assignment, you will set up an ETL process using Python to extract new transactional data for each day from the MySQL database, transform it, and then load it into a data warehouse.
+
+For this assignment, you will use PostgreSQL as the data warehouse.
+
+You will begin by preparing the lab environment by starting the MySQL server. You will then create a sales database in MySQL and import the sales.sql file into the sales database. Next, you will upload the sales.csv file to a table in PostgreSQL.
+
+The final task requires you to automate the extraction of daily incremental data and load yesterday’s data into the data warehouse. You will download the Python script from the given link and use it as a template to write code that automatically loads yesterday’s data from the production database into PostgreSQL.
+
+After completing each task, save both the commands executed and their corresponding outputs in a text document, as this information will be needed to answer questions in the upcoming AI-graded assignment.
+
+Part 2: Data Pipelines using Apache AirFlow
+Our data platform includes a Big Data repository that is used for analytics using Machine Learning with Apache Spark. This Big Data repository gets data from several sources including the data warehouse and the web server log. As data from the web server log is logged, it needs to be added to the Big Data system on a frequent basis - making it an ideal process to automate using a data pipeline.
+
+In this second part of the assignment, you will create and run a DAG using Apache Airflow to extract daily data from the web server log, process it, and store it in a format to prepare it for loading into the Big Data platform.
+
+To complete this part of the assignment, you will perform a couple of exercises, but before proceeding with the assignment, you will prepare the lab environment by starting the Apache Airflow and then downloading the dataset from the source (link provided) to the mentioned destination.
+
+In the first exercise, you will perform a series of tasks to create a DAG that runs daily. You will create a task that extracts the IP address field from the webserver log file and then saves it into a text file. The next task requires you to filter out all occurrences of the ip address 198.46.149.143 from the text file and save the output to a new text file. In the final task, you will load the data by archiving the transformed text file into a TAR file. Before moving on to the next exercise, you will define the task pipeline as per the given details.
+
+In the second exercise, you will get the DAG operational by saving the defined DAG into a PY file. Further, you will submit, unpause and then monitor the DAG runs for the Airflow console. After performing each task, take a screenshot of the command you used and its output, and name the screenshot.
+
+
+Objectives
+In this assignment you will write a python program that will:
+
+Connect to PostgreSQL data warehouse and identify the last row on it.
+Connect to MySQL staging data warehouse and find all rows later than the last row on the datawarehouse.
+Insert the new data in the MySQL staging data warehouse into the PostgreSQL production data warehouse.
+
+Prepare the lab environment
+Before you start the assignment:
+
+Step 1: Start MySQL server
+
+Step 2: Create a database named sales
+
+Step 3: Download the file below
+
+sales.sql
+
+Step 4: Import the data in the file sales.sql into the sales database.
+
+Step 5: Download the mysqlconnect.py python programs from link below.
+
+mysqlconnect.py
+
+Step 6: mysqlconnect.py has the sample code to help you understand how to connect to MySQL using Python.
+
+Step 7: Modify mysqlconnect.py suitably and make sure you are able to connect to the MySQL server instance on the Theia environment.
+
+Note: Before executing mysqlconnect.py note that you install the connector using the command python3.11 -m pip install mysql-connector-python;
+
+Step 12: Download the postgresqlconnect.py python program from the link below.
+
+postgresqlconnect.py
+
+postgresqlconnect.py has the sample code to help you understand how to connect to the PostgreSql data warehouse using Python.
+
+Note: Before executing postgresqlconnect.py note that you install the connector using the command
+
+1
+python3 -m pip install psycopg2
+
+Copied!
+
+Wrap Toggled!
+Step 7: Modify postgresqlconnect.py suitably and make sure you are able to connect to PostgreSql from the Theia environment.
+
+Step 8: Download the file below
+
+sales.csv
+
+Note: By default, the sales.csv file contains price and timestamp columns, which are not present in sales.sql. Therefore, you can use the below lines of code in your script to include price and timestamp columns when creating the table in Postgres.
+
+1
+2
+price decimal DEFAULT 0.0 NOT NULL,
+timeestamp timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+
+Copied!
+
+Wrap Toggled!
+Step 9: Create a table called sales_data using the columns rowid, product_id, customer_id, price, quantity
+timeestamp. Load sales.csv into the table sales_data on your PostgreSql database.
+
+Note: Ensure that you upload the file to this path: /var/lib/pgadmin/
+
+Step 10: Download the automation.py from the following URL : automation.py
+
+You will be using automation.py as a scafolding program to execute the tasks in this assignment,
+
+--------
+postgressqlconnect.py
+
+# This program requires the python module ibm-db to be installed.
+# Install it using the below command
+# python3 -m pip install psycopg2
+
+import psycopg2
+
+# connectction details
+
+dsn_hostname = '<replace with your postgres hostname>'
+dsn_user='postgres'        # e.g. "abc12345"
+dsn_pwd ='<replace with your postgres password>'      # e.g. "7dBZ3wWt9XN6$o0J"
+dsn_port ="5432"                # e.g. "50000"
+dsn_database ="postgres"           # i.e. "BLUDB"
+
+
+# create connection
+
+conn = psycopg2.connect(
+   database=dsn_database,
+   user=dsn_user,
+   password=dsn_pwd,
+   host=dsn_hostname,
+   port= dsn_port
+)
+
+#Crreate a cursor onject using cursor() method
+
+cursor = conn.cursor()
+
+# create table
+SQL = """CREATE TABLE IF NOT EXISTS products(rowid INTEGER PRIMARY KEY NOT NULL,product varchar(255) NOT NULL,category varchar(255) NOT NULL)"""
+
+# Execute the SQL statement
+cursor.execute(SQL)
+
+print("Table created")
+
+# insert data
+
+cursor.execute("INSERT INTO  products(rowid,product,category) VALUES(1,'Television','Electronics')");
+
+cursor.execute("INSERT INTO  products(rowid,product,category) VALUES(2,'Laptop','Electronics')");
+
+cursor.execute("INSERT INTO products(rowid,product,category) VALUES(3,'Mobile','Electronics')");
+
+conn.commit()
+
+# insert list of Records
+
+list_ofrecords =[(5,'Mobile','Electronics'),(6,'Mobile','Electronics')]
+
+cursor = conn.cursor()
+
+for row in list_ofrecords:
+
+   SQL="INSERT INTO products(rowid,product,category) values(%s,%s,%s)"
+   cursor.execute(SQL,row);
+   conn.commit()
+
+# query data
+
+cursor.execute('SELECT * from products;')
+rows = cursor.fetchall()
+conn.commit()
+conn.close()
+for row in rows:
+    print(row)
+
+
+-----------------------------------------
+
+mysqlconnect.py
+
+# This program requires the python module mysql-connector-python to be installed.
+# Install it using the below command
+# pip3 install mysql-connector-python
+
+import mysql.connector
+
+# connect to database
+# You can get the Hostname and Password from the connection information section of Mysql
+connection = mysql.connector.connect(user='root', password='<replace with your Mysql password>',host='<replace with your Mysql hostname>',database='sales')
+
+# create cursor
+
+cursor = connection.cursor()
+
+# create table
+
+SQL = """CREATE TABLE IF NOT EXISTS products(
+
+rowid int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+product varchar(255) NOT NULL,
+category varchar(255) NOT NULL
+
+)"""
+
+cursor.execute(SQL)
+
+print("Table created")
+
+# insert data
+
+SQL = """INSERT INTO products(product,category)
+	 VALUES
+	 ("Television","Electronics"),
+	 ("Laptop","Electronics"),
+	 ("Mobile","Electronics")
+	 """
+
+cursor.execute(SQL)
+connection.commit()
+
+
+# query data
+
+SQL = "SELECT * FROM products"
+
+cursor.execute(SQL)
+
+for row in cursor.fetchall():
+	print(row)
+
+# close connection
+connection.close()
+
+-----------------------------------------------------------------------
+Create table:
+
+CREATE TABLE IF NOT EXISTS sales_data (
+    rowid integer,
+    product_id integer,
+    customer_id integer,
+    price decimal DEFAULT 0.0 NOT NULL,
+    quantity integer,
+    timeestamp timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
