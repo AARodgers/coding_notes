@@ -790,7 +790,9 @@ CREATE TABLE IF NOT EXISTS sales_data (
 Mod5 2nd Part: Data Pipelines using Apache AirFlow
 
 Scenario
-Write a pipeline that analyzes the web server log file, extracts the required lines(ending with html) and fields(time stamp, size ) and transforms (bytes to mb) and load (append to an existing file.)
+Write a pipeline that analyzes the web server log file, extracts the required lines
+(ending with html) and fields(time stamp, size ) and transforms (bytes to mb) and load
+(append to an existing file.)
 
 Objectives
 In this assignment, you will author an Apache Airflow DAG using Bash operators that will:
@@ -819,6 +821,14 @@ email
 You may define any suitable additional arguments.
 
 Save the code you used, along with its output, by either taking screenshots or saving it in a text document for future reference.
+
+default_args = {
+    'owner': 'Randy',
+    'start_date': days_ago(0),
+    'email': ['your email'],
+    'retries': 1,
+    'retry_delay': timedelta(minutes=5),
+}
 
 Task 2 - Define the DAG
 Create a DAG named process_web_log that runs daily.
@@ -873,5 +883,3 @@ Save the code you used, along with its output, by either taking screenshots or s
 
 Task 9 - Monitor the DAG
 Take a screenshot of the DAG runs for the Airflow console.
-
-
