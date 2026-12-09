@@ -969,3 +969,17 @@ airflow dags unpause tutorial
 
 Task 9 - Monitor the DAG
 Take a screenshot of the DAG runs for the Airflow console.
+
+
+========================================
+
+Mod6: Big Data Analytics using Apache Spark
+
+Assignment overview
+In this assignment, you will complete several tasks to analyze search terms from an
+e-commerce web server. You will execute a notebook that contains tasks to perform analysis
+on a CSV file containing web server data. The file will be loaded into a Spark DataFrame, and
+you will display the results of your queries on this dataset. You will then load a pretrained
+sales forecasting model and use it to predict sales for 2023.
+
+
