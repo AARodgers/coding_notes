@@ -884,6 +884,7 @@ extract_data = BashOperator(
 Task 4 - Create a task to transform the data in the txt file
 Create a task named transform_data.
 # This task should filter out all the occurrences of ipaddress “198.46.149.143” from extracted_data.txt and save the output to a file named transformed_data.txt.
+
 # define the task to transform data
 transform_data = BashOperator(
     task_id='transform_data',
@@ -892,15 +893,17 @@ transform_data = BashOperator(
 )
 
 
-
-
-
 Task 5 - Create a task to load the data
 Create a task named load_data.
+    This task should archive the file transformed_data.txt into a tar file named weblog.tar.
 
-This task should archive the file transformed_data.txt into a tar file named weblog.tar.
+# define the task to load data
+load_data = BashOperator(
+    task_id='load_data',
+    bash_command='tar -cf /home/project/airflow/dags/capstone/weblog.tar -C /home/project/airflow/dags/capstone transformed_data.txt',
+    dag=dag,
+)
 
-Save the code you used, along with its output, by either taking screenshots or saving it in a text document for future reference.
 
 Task 6 - Define the task pipeline
 Define the task pipeline as per the details given below:
@@ -909,7 +912,12 @@ Task	Functionality
 First task	extract_data
 Second task	transform_data
 Third task	load_data
-Save the code you used, along with its output, by either taking screenshots or saving it in a text document for future reference.
+
+# define the task pipeline
+extract_data >> transform_data >> load_data
+
+
+
 
 
 Exercise 3 - Getting the DAG operational
