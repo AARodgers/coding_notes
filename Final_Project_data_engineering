@@ -917,21 +917,55 @@ Third task	load_data
 extract_data >> transform_data >> load_data
 
 
-
+Save process_web_log.py in the directory /home/project/airflow/dags/capstone.
 
 
 Exercise 3 - Getting the DAG operational
+
 Save the DAG you defined into a file named process_web_log.py.
 
 Task 7 - Submit the DAG
 Submit the DAG you have created to your Airflow environment so it can be scheduled and executed as defined.
+Submit the DAG. Use CLI or Web UI to show that the DAG has been properly submitted.
 
-Save the code you used, along with its output, by either taking screenshots or saving it in a text document for future reference.Save the code you used in a text document for future reference.
+Submitting a DAG is as simple as copying the DAG Python file into the dags folder in the AIRFLOW_HOME directory.
+
+Airflow searches for Python source files within the specified DAGS_FOLDER. The location of DAGS_FOLDER can be located in the airflow.cfg file, where it has been configured as /home/project/airflow/dags.
+
+Airflow will load the Python source files from this designated location. It will process each file, execute its contents, and subsequently load any DAG objects present in the file.
+
+Therefore, when submitting a DAG, it is essential to position it within this directory structure. Alternatively, the AIRFLOW_HOME directory, representing the structure /home/project/airflow, can also be utilized for DAG submission.
+
+# Open a terminal and run the command below to set the AIRFLOW_HOME.
+export AIRFLOW_HOME=/home/project/airflow
+echo $AIRFLOW_HOME
+
+#Run the command below to submit the DAG that was created in the previous exercise.
+export AIRFLOW_HOME=/home/project/airflow
+cp my_first_dag.py $AIRFLOW_HOME/dags
+
+# Verify that your DAG actually got submitted.
+
+# Run the command below to list out all the existing DAGs.
+airflow dags list
+
+# Verify that my-first-dag is a part of the output.
+airflow dags list|grep "my-first-dag"
+
+# You should see your DAG name in the output.
+
+# Run the command below to list out all the tasks in my-first-dag.
+airflow tasks list my-first-dag
+
+
+
+
 
 Task 8 - Unpause the DAG
 Unpause the DAG in your Airflow environment to enable its scheduled execution.
 
-Save the code you used, along with its output, by either taking screenshots or saving it in a text document for future reference.
+#Run the command below in the terminal to unpause a DAG named tutorial.
+airflow dags unpause tutorial
 
 Task 9 - Monitor the DAG
 Take a screenshot of the DAG runs for the Airflow console.
