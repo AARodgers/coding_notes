@@ -89,3 +89,35 @@ Write an optimized query to find users created in the last 30 days who have spen
 
 
 * **Specify SQL Flavor:** Include the database engine in your prompt or comment (e.g., `-- PostgreSQL query: ...` or `-- T-SQL query: ...`) to get dialect-specific syntax.
+
+=====================================================
+Gemini instructions on how to use GitHub Copilot:
+
+In VS Code, GitHub Copilot generates code from a natural-language description in three main ways: **inline chat directly in your code**, **the Chat view (Ask / Agent modes)**, and **comments / ghost-text completions as you type**.
+
+### 1. Best Ways to Generate Code from a Description
+
+* **Inline Chat (`Ctrl+I` on Windows/Linux, `Cmd+I` on macOS):** Opens a prompt box right where your cursor is in the editor. Describe what you want (for example, *"write a function that retries failed HTTP requests with exponential backoff"*), and Copilot inserts or edits code directly in place.
+* **Chat View (`Ctrl+Alt+I` on Windows/Linux, `Cmd+Ctrl+I` on macOS):** Opens the side Chat panel. Use **Ask** mode for targeted snippets and answers, or **Agent** mode when you want Copilot to plan and apply multi-file changes across your workspace.
+* **Comments & Ghost Text (`Tab` to accept, `Esc` to dismiss):** Write a comment describing what the next block should do (such as `# parse ISO timestamps and group by day`), press `Enter`, and accept the suggested ghost text with `Tab`.
+
+---
+
+### 2. Useful Slash Commands & Context Helpers
+
+Type `/` in the chat input to see the slash commands available in your current VS Code / Copilot setup. Common commands and context references include:
+
+| Command / Syntax | How It Helps When Writing or Changing Code |
+| --- | --- |
+| `/plan` | Plans out a change before or alongside implementation in chat. |
+| `/fix` | Proposes a fix for errors or bugs in selected code. |
+| `/tests` (or `/test`) | Generates unit tests based on selected code or context. |
+| `/doc` | Adds documentation comments or docstrings. |
+| `#file` / `#selection` / `#codebase` | Attaches specific files, selected lines, or broader workspace context so generated code matches your project. |
+
+*(Exact slash commands and default shortcuts can vary slightly depending on your VS Code version, active Copilot mode, and installed skills or extensions.)*
+
+### Tips for Better Results
+
+* **Be specific about inputs, outputs, and edge cases:** State the language/framework, expected parameters, return shape, and how errors or empty inputs should behave.
+* **Scope the context:** Highlight existing code before pressing `Ctrl+I` / `Cmd+I` so Copilot matches your existing types, naming conventions, and libraries.
