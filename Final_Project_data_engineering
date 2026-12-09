@@ -816,6 +816,19 @@ Source : accesslog.txt
 Destination : /home/project/airflow/dags/capstone
 sudo curl https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DB0321EN-SkillsNetwork/ETL/accesslog.txt -o /home/project/airflow/dags/capstone/accesslog.txt
 
+5. Create a file named process_web_log.py in the directory /home/project/airflow/dags/capstone and write the DAG code in it.
+
+6. Import all packages required to create the DAG and the tasks.
+# import the libraries
+
+from datetime import timedelta
+# The DAG object; we'll need this to instantiate a DAG
+from airflow.models import DAG
+# Operators; you need this to write tasks!
+from airflow.operators.bash_operator import BashOperator
+# This makes scheduling easy
+from airflow.utils.dates import days_ago
+
 Exercise 2 - Create a DAG
 Task 1 - Define the DAG arguments
 Create a DAG with these arguments.
